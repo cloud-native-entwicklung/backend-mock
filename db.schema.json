@@ -1,0 +1,126 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Recipes DB Schema",
+  "type": "object",
+  "required": [
+    "recipes"
+  ],
+  "properties": {
+    "recipes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Recipe"
+      }
+    }
+  },
+  "definitions": {
+    "Recipe": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "servings",
+        "lastEdited",
+        "duration",
+        "difficulty",
+        "ingredients",
+        "preparation"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "img": {
+          "type": "string",
+          "maxLength": 255,
+          "pattern": "^(/|https?://).+"
+        },
+        "servings": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lastEdited": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Preparation time in minutes."
+        },
+        "difficulty": {
+          "$ref": "#/definitions/Difficulty"
+        },
+        "ingredients": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/definitions/Ingredient"
+          }
+        },
+        "preparation": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "Ingredient": {
+      "type": "object",
+      "required": [
+        "unit",
+        "quantity",
+        "name"
+      ],
+      "properties": {
+        "unit": {
+          "$ref": "#/definitions/IngredientUnit"
+        },
+        "quantity": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      }
+    },
+    "Difficulty": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ]
+    },
+    "IngredientUnit": {
+      "type": "string",
+      "enum": [
+        "pieces",
+        "grams",
+        "kilograms",
+        "milliliters",
+        "liters",
+        "teaspoons",
+        "tablespoons",
+        "cups",
+        "cloves",
+        "pinches",
+        "packages",
+        "cans",
+        "bottles",
+        "slices",
+        "sprigs",
+        "stalks",
+        "cubes"
+      ]
+    }
+  }
+}
